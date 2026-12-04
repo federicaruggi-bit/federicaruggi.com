@@ -17,7 +17,7 @@ const PROGETTI = [
     titolo: "Nuova Ottica", luogo: "Langhirano (Parma)", anno: "", superficie: "",
     prestazioni: "Progetto d'interni, arredi su misura · Progetto realizzato",
     descrizione: "Progetto d'interni per un negozio di ottica. Al centro c'è il banco accoglienza ovale, disegnato su misura con piano in cristallo extrachiaro acidato, finiture in metallo verniciato effetto ottone, Fenix beige e un inserto in ecopelle turchese. Intorno, espositori a tutta altezza in metallo dorato e noce, nicchie ad arco illuminate e l'angolo dedicato a Ray-Ban. Le insegne retroilluminate e le vetrine aprono il negozio sulla piazza.",
-    foto: 14 },
+    foto: 13 },
 
   // ---------- RISTORANTI ----------
   // (nessun progetto per ora)
