@@ -59,7 +59,7 @@ const PROGETTI = [
     foto: 13, larghe: [1, 6], terzi: [11, 12, 13] },
 
   // ---------- RESIDENZIALE ----------
-  { id: "villa-desenzano", categoria: "residenziale",
+  { id: "villa-desenzano", categoria: "archivio",  // archiviato: per rimetterlo scrivi "residenziale"
     titolo: "Villa", luogo: "Desenzano del Garda", anno: "", superficie: "",
     prestazioni: "Concept, layout d'arredo 2D, immagini 3D, disegni tecnici",
     descrizione: "Progetto d'interni per una villa sul lago: layout d'arredo in scala 1:100 e 1:50, immagini 3D fotorealistiche e sezioni di cucina e soggiorno.\n\nToni chiari, legno e marmo, con la luce integrata nei soffitti a travi e nelle boiserie.",
