@@ -22,6 +22,12 @@ const PROGETTI = [
     stato: "Progetto realizzato",
     descrizione: "Il progetto reinterpreta lo spazio commerciale attraverso un design contemporaneo, materiali ricercati e arredi su misura. Il banco ovale diventa il fulcro dell'ambiente, mentre espositori in metallo dorato e noce, specchi e nicchie illuminate valorizzano le collezioni. Un equilibrio tra estetica, funzionalità ed esperienza del cliente.",
     foto: 15, larghe: [1, 6, 11] },
+  { id: "nuova-ottica-san-secondo", categoria: "retail",
+    titolo: "Nuova Ottica", luogo: "San Secondo Parmense (Parma)", anno: "", superficie: "",
+    prestazioni: "Progettazione d'interni · Arredi su misura",
+    stato: "Progetto realizzato",
+    descrizione: "Uno spazio luminoso e ordinato, pensato per accompagnare il cliente dalla vetrina al banco. Le quinte in metallo dorato filtrano la luce delle vetrine, le nicchie in noce con ripiani retroilluminati mettono in scena le collezioni e il banco curvo in pietra diventa il punto d'incontro al centro del negozio.\n\nL'area vision care, segnata dal fondo rosso, e gli spazi dedicati ai brand completano un percorso chiaro, che valorizza il prodotto e l'esperienza d'acquisto.",
+    foto: 8, larghe: [1, 8] },
 
   // ---------- RISTORANTI ----------
   // (nessun progetto per ora)
