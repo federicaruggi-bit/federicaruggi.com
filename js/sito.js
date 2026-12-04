@@ -80,11 +80,14 @@
           <div class="descr">${String(p.descrizione || "").split(/\n\s*\n/).map(t => `<p>${esc(t)}</p>`).join("")}</div>
         </div>
         <div class="foto">${foto.map((f, n) => `<button type="button" data-n="${n}"${(p.larghe || [1]).includes(n + 1) ? ' class="larga"' : (p.terzi || []).includes(n + 1) ? ' class="terzo"' : ""} aria-label="Apri foto ${n + 1}"><img src="${esc(f)}" alt="${esc(p.titolo)}, foto ${n + 1}" ${n ? 'loading="lazy"' : ""}></button>`).join("")}</div>
+        ${p.prima ? `<div class="prima"><div class="etichetta">Prima dell'intervento</div><div class="foto">${Array.from({ length: p.prima }, (_, n) => `<button type="button" data-p="${n}" aria-label="Apri foto prima ${n + 1}"><img src="img/progetti/${esc(p.id)}/prima-${String(n + 1).padStart(2, "0")}.jpg" alt="${esc(p.titolo)}, prima dell'intervento ${n + 1}" loading="lazy"></button>`).join("")}</div></div>` : ""}
         <div class="altri">
           ${prec ? `<a href="#${esc(prec.id)}">← Precedente<b>${esc(prec.titolo)}</b></a>` : ""}
           ${succ ? `<a class="succ" href="#${esc(succ.id)}">Successivo →<b>${esc(succ.titolo)}</b></a>` : ""}
         </div>`;
-      scheda.querySelectorAll(".foto button").forEach(b => b.addEventListener("click", () => apri(foto, +b.dataset.n)));
+      scheda.querySelectorAll(".foto button[data-n]").forEach(b => b.addEventListener("click", () => apri(foto, +b.dataset.n)));
+      const prima = Array.from({ length: p.prima || 0 }, (_, n) => `img/progetti/${p.id}/prima-${String(n + 1).padStart(2, "0")}.jpg`);
+      scheda.querySelectorAll(".foto button[data-p]").forEach(b => b.addEventListener("click", () => apri(prima, +b.dataset.p)));
       window.scrollTo(0, 0);
     };
 
