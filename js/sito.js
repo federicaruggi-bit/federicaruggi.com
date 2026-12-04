@@ -68,7 +68,7 @@
       const prec = fratelli[i - 1], succ = fratelli[i + 1];
       document.title = `${p.titolo}, ${p.luogo} · Federica Ruggi Architecture`;
       document.querySelectorAll("nav.menu a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === c.pagina));
-      const righe = [["Luogo", p.luogo], ["Anno", p.anno], ["Superficie", p.superficie], ["Prestazioni", p.prestazioni]].filter(r => r[1]);
+      const righe = [["Luogo", p.luogo], ["Anno", p.anno], ["Superficie", p.superficie], ["Prestazioni", p.prestazioni], ["Stato", p.stato]].filter(r => r[1]);
       scheda.innerHTML = `
         <a class="indietro" href="${c.pagina}">← ${esc(c.nome)}</a>
         <div class="testa">

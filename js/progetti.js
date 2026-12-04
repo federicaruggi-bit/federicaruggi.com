@@ -7,6 +7,7 @@
   id:          nome breve senza spazi né accenti (diventa l'indirizzo della pagina)
                e nome della cartella delle foto: img/progetti/<id>/
   prestazioni: cosa ha fatto lo studio (facoltativo)
+  stato:       per esempio "Progetto realizzato" (facoltativo)
   foto:        quante foto ci sono nella cartella, chiamate 01.jpg, 02.jpg, 03.jpg…
                La prima è la copertina.
   larghe:      (facoltativo) i numeri delle foto da mostrare a tutta larghezza,
@@ -16,9 +17,10 @@
 const PROGETTI = [
   // ---------- RETAIL ----------
   { id: "nuova-ottica", categoria: "retail",
-    titolo: "Nuova Ottica", luogo: "Langhirano (Parma)", anno: "", superficie: "",
-    prestazioni: "Progetto d'interni, arredi su misura · Progetto realizzato",
-    descrizione: "Progetto d'interni per un negozio di ottica. Al centro c'è il banco accoglienza ovale, disegnato su misura con piano in cristallo extrachiaro acidato, finiture in metallo verniciato effetto ottone, Fenix beige e un inserto in ecopelle turchese. Intorno, espositori a tutta altezza in metallo dorato e noce, nicchie ad arco illuminate e l'angolo dedicato a Ray-Ban. Le insegne retroilluminate e le vetrine aprono il negozio sulla piazza.",
+    titolo: "Nuova Ottica", luogo: "Langhirano (Parma)", anno: "2020", superficie: "",
+    prestazioni: "Progettazione d'interni · Arredi su misura",
+    stato: "Progetto realizzato",
+    descrizione: "Il progetto reinterpreta lo spazio commerciale attraverso un design contemporaneo, materiali ricercati e arredi su misura. Il banco ovale diventa il fulcro dell'ambiente, mentre espositori in metallo dorato e noce, specchi e nicchie illuminate valorizzano le collezioni. Un equilibrio tra estetica, funzionalità ed esperienza del cliente.",
     foto: 15, larghe: [1, 6, 11] },
 
   // ---------- RISTORANTI ----------
