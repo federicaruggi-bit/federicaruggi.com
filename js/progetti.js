@@ -43,6 +43,13 @@ const PROGETTI = [
     descrizione: "La trasformazione di un negozio esistente in uno spazio dal carattere riconoscibile. Una carta da parati botanica fa da sfondo alle esposizioni, mentre teche sospese con cornice dorata e luce integrata, alternate a specchi, mettono in scena le collezioni sopra cassettiere in legno scuro.\n\nIl banco in verde bosco con la scritta dorata accoglie il cliente all'ingresso; il pavimento a spina di pesce, i dettagli in velluto verde e l'area optometrica dedicata completano un ambiente caldo, elegante e su misura.",
     foto: 10, larghe: [1, 4] },
 
+  { id: "nuova-ottica-salsomaggiore", categoria: "retail",
+    titolo: "Nuova Ottica", luogo: "Salsomaggiore Terme (Parma)", anno: "", superficie: "",
+    prestazioni: "Progettazione d'interni · Arredi su misura",
+    stato: "Progetto realizzato",
+    descrizione: "Un negozio luminoso e contemporaneo, affacciato su un nuovo spazio commerciale. Il pavimento in graniglia chiara continua sui banchi e su una parete materica, mentre profili in legno chiaro scandiscono le pareti e incorniciano le esposizioni.\n\nGrandi dischi retroilluminati mettono in scena i marchi, specchi tondi incassati e cassettiere sospese con fronte arancio ritmano le collezioni; l'area vision care, con il banco in graniglia, completa un ambiente fresco e riconoscibile.",
+    foto: 8, larghe: [1, 4] },
+
   // ---------- RISTORANTI ----------
   { id: "ristorante-rose-sapori", categoria: "ristoranti",
     titolo: "Ristorante Rose & Sapori", luogo: "Desenzano del Garda (Brescia)", anno: "", superficie: "",
