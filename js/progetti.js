@@ -29,6 +29,13 @@ const PROGETTI = [
     descrizione: "Uno spazio luminoso e ordinato, pensato per accompagnare il cliente dalla vetrina alla consulenza. Le quinte in metallo dorato filtrano la luce delle vetrine, mentre le nicchie in noce con ripiani retroilluminati mettono in scena le collezioni.\n\nSotto i ripiani, cassetti con vassoi su misura custodiscono e presentano gli occhiali; l'area private consulting, segnata dalla luce scultorea a spirale, completa un percorso chiaro che valorizza il prodotto e l'esperienza d'acquisto.",
     foto: 14, larghe: [1, 4, 14], terzi: [9, 10, 11] },
 
+  { id: "nuova-ottica-san-secondo", categoria: "retail",
+    titolo: "Nuova Ottica", luogo: "San Secondo Parmense (Parma)", anno: "", superficie: "",
+    prestazioni: "Progettazione d'interni · Arredi su misura",
+    stato: "Progetto realizzato",
+    descrizione: "Un ambiente caldo e accogliente, costruito attorno a un ritmo di nicchie ad arco. Ogni arco accoglie ripiani retroilluminati e mobili sospesi in legno, alternati a grandi specchi ovali scanditi da profili dorati.\n\nAl centro, il banco circolare con piano in pietra e base in ottone e il lampadario scultoreo diventano il punto di riferimento dello spazio; l'area vision care, con il banco in travertino, completa un percorso chiaro ed elegante.",
+    foto: 9, larghe: [1, 6, 9] },
+
   // ---------- RISTORANTI ----------
   // (nessun progetto per ora)
 
