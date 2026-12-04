@@ -120,3 +120,19 @@
   /* anno nel piè di pagina */
   document.querySelectorAll("[data-anno]").forEach(e => e.textContent = new Date().getFullYear());
 }
+
+/* invito a contattarmi, in fondo a ogni pagina (tranne Contatti) */
+(() => {
+  const piede = document.querySelector("footer.piede");
+  if (!piede || document.querySelector(".contatti")) return;
+  const s = document.createElement("section");
+  s.className = "invito";
+  s.innerHTML = `<div class="wrap">
+    <div><div class="etichetta">Contatti</div>
+    <h2>Hai uno spazio da valorizzare?</h2>
+    <p>Negozi, ristoranti e residenze: progetti pensati per l'esperienza di chi li vive e per il valore dell'immobile. Raccontami il tuo progetto.</p></div>
+    <div class="azioni"><a class="bottone" href="contatti.html">Contattami</a>
+    <a class="link" href="mailto:federicaruggi@hotmail.it?subject=Richiesta%20informazioni%20progetto">federicaruggi@hotmail.it</a></div>
+  </div>`;
+  piede.before(s);
+})();
