@@ -215,3 +215,7 @@ footer.piede{font-size:11px}
 .invito .bottone:hover{background:var(--oro)}
 .invito .link{font-size:14px;border-bottom:1px solid var(--rule);padding-bottom:2px}
 .invito .link:hover{border-color:var(--oro)}
+
+/* passaggio italiano / inglese */
+nav.menu a.lingua{color:var(--ink)}
+nav.menu a.lingua:hover{color:var(--oro)}

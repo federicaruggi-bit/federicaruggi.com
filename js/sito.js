@@ -1,4 +1,21 @@
 {
+  /* lingua: le pagine inglesi stanno nella cartella en/ con <html lang="en"> */
+  const EN = document.documentElement.lang === "en", BASE = EN ? "../" : "";
+  const L = EN ? {
+    vuoto: "New projects coming soon.", tutti: "← All projects", nonTrovato: "Project not found.",
+    luogo: "Location", anno: "Year", superficie: "Area", prestazioni: "Services", stato: "Status",
+    apri: "Open photo", foto: "photo", prima: "Before", primaAlt: "before", apriPrima: "Open before photo",
+    prec: "← Previous", succ: "Next →", visore: "Project photos", chiudi: "Close", fPrec: "Previous photo", fSucc: "Next photo",
+  } : {
+    vuoto: "Nuovi progetti in arrivo.", tutti: "← Tutti i progetti", nonTrovato: "Progetto non trovato.",
+    luogo: "Luogo", anno: "Anno", superficie: "Superficie", prestazioni: "Prestazioni", stato: "Stato",
+    apri: "Apri foto", foto: "foto", prima: "Prima dell'intervento", primaAlt: "prima dell'intervento", apriPrima: "Apri foto prima",
+    prec: "← Precedente", succ: "Successivo →", visore: "Foto del progetto", chiudi: "Chiudi", fPrec: "Foto precedente", fSucc: "Foto successiva",
+  };
+  /* testi del progetto e della categoria nella lingua della pagina (se manca l'inglese, resta l'italiano) */
+  const tr = p => EN && p.en ? { ...p, ...p.en } : p;
+  const cat = k => tr(CATEGORIE[k]);
+
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   /* ---------- immagini segnaposto (finché non ci sono le foto vere) ---------- */
@@ -37,20 +54,20 @@
   }
 
   const fotoDi = p => typeof p.foto === "number" && p.foto > 0
-    ? Array.from({ length: p.foto }, (_, i) => `img/progetti/${p.id}/${String(i + 1).padStart(2, "0")}.jpg`)
+    ? Array.from({ length: p.foto }, (_, i) => `${BASE}img/progetti/${p.id}/${String(i + 1).padStart(2, "0")}.jpg`)
     : Array.isArray(p.foto) && p.foto.length ? p.foto
     : [1, 2, 3, 4, 5].map(i => segnaposto(p.id + i, p.categoria));
 
   /* ---------- pagina di categoria ---------- */
   const griglia = document.querySelector("[data-categoria]");
   if (griglia) {
-    const cat = griglia.dataset.categoria, elenco = PROGETTI.filter(p => p.categoria === cat);
+    const k = griglia.dataset.categoria, elenco = PROGETTI.filter(p => p.categoria === k).map(tr);
     griglia.innerHTML = elenco.length ? elenco.map(p => `
-      <a class="card" href="progetto.html#${esc(p.id)}">
+      <a class="card" href="${EN ? "project" : "progetto"}.html#${esc(p.id)}">
         <div class="ph"><img src="${esc(fotoDi(p)[0])}"${p.centro ? ` style="object-position:${esc(p.centro)}"` : ""} alt="${esc(p.titolo)}, ${esc(p.luogo)}" loading="lazy"></div>
         <h2>${esc(p.titolo)}</h2>
         <p>${esc(p.luogo)}${p.anno ? ", " + esc(p.anno) : ""}${p.superficie ? " · " + esc(p.superficie) : ""}</p>
-      </a>`).join("") : `<p class="vuoto">Nuovi progetti in arrivo.</p>`;
+      </a>`).join("") : `<p class="vuoto">${L.vuoto}</p>`;
   }
 
   /* ---------- pagina del singolo progetto ---------- */
@@ -58,17 +75,19 @@
   if (scheda) {
     const mostra = () => {
       const id = decodeURIComponent(location.hash.slice(1));
-      const p = PROGETTI.find(x => x.id === id);
+      const orig = PROGETTI.find(x => x.id === id), p = orig && tr(orig);
+      const lingua = document.querySelector("nav.menu a.lingua");
+      if (lingua) lingua.href = lingua.getAttribute("href").split("#")[0] + location.hash;
       if (!p) {
-        scheda.innerHTML = `<a class="indietro" href="index.html">← Tutti i progetti</a><p class="vuoto">Progetto non trovato.</p>`;
+        scheda.innerHTML = `<a class="indietro" href="index.html">${L.tutti}</a><p class="vuoto">${L.nonTrovato}</p>`;
         return;
       }
-      const c = CATEGORIE[p.categoria], foto = fotoDi(p);
-      const fratelli = PROGETTI.filter(x => x.categoria === p.categoria), i = fratelli.indexOf(p);
+      const c = cat(p.categoria), foto = fotoDi(p);
+      const fratelli = PROGETTI.filter(x => x.categoria === p.categoria).map(tr), i = fratelli.findIndex(x => x.id === p.id);
       const prec = fratelli[i - 1], succ = fratelli[i + 1];
       document.title = `${p.titolo}, ${p.luogo} · Federica Ruggi Architecture`;
       document.querySelectorAll("nav.menu a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === c.pagina));
-      const righe = [["Luogo", p.luogo], ["Anno", p.anno], ["Superficie", p.superficie], ["Prestazioni", p.prestazioni], ["Stato", p.stato]].filter(r => r[1]);
+      const righe = [[L.luogo, p.luogo], [L.anno, p.anno], [L.superficie, p.superficie], [L.prestazioni, p.prestazioni], [L.stato, p.stato]].filter(r => r[1]);
       scheda.innerHTML = `
         <a class="indietro" href="${c.pagina}">← ${esc(c.nome)}</a>
         <div class="testa">
@@ -79,14 +98,14 @@
           </div>
           <div class="descr">${String(p.descrizione || "").split(/\n\s*\n/).map(t => `<p>${esc(t)}</p>`).join("")}</div>
         </div>
-        <div class="foto">${foto.map((f, n) => `<button type="button" data-n="${n}"${(p.larghe || [1]).includes(n + 1) ? ' class="larga"' : (p.grandi || []).includes(n + 1) ? ' class="grande"' : (p.terzi || []).includes(n + 1) ? ' class="terzo"' : ""} aria-label="Apri foto ${n + 1}"><img src="${esc(f)}" alt="${esc(p.titolo)}, foto ${n + 1}" ${n ? 'loading="lazy"' : ""}></button>`).join("")}</div>
-        ${p.prima ? `<div class="prima"><div class="etichetta">Prima dell'intervento</div><div class="foto">${Array.from({ length: p.prima }, (_, n) => `<button type="button" data-p="${n}" aria-label="Apri foto prima ${n + 1}"><img src="img/progetti/${esc(p.id)}/prima-${String(n + 1).padStart(2, "0")}.jpg" alt="${esc(p.titolo)}, prima dell'intervento ${n + 1}" loading="lazy"></button>`).join("")}</div></div>` : ""}
+        <div class="foto">${foto.map((f, n) => `<button type="button" data-n="${n}"${(p.larghe || [1]).includes(n + 1) ? ' class="larga"' : (p.grandi || []).includes(n + 1) ? ' class="grande"' : (p.terzi || []).includes(n + 1) ? ' class="terzo"' : ""} aria-label="${L.apri} ${n + 1}"><img src="${esc(f)}" alt="${esc(p.titolo)}, ${L.foto} ${n + 1}" ${n ? 'loading="lazy"' : ""}></button>`).join("")}</div>
+        ${p.prima ? `<div class="prima"><div class="etichetta">${L.prima}</div><div class="foto">${Array.from({ length: p.prima }, (_, n) => `<button type="button" data-p="${n}" aria-label="${L.apriPrima} ${n + 1}"><img src="${BASE}img/progetti/${esc(p.id)}/prima-${String(n + 1).padStart(2, "0")}.jpg" alt="${esc(p.titolo)}, ${L.primaAlt} ${n + 1}" loading="lazy"></button>`).join("")}</div></div>` : ""}
         <div class="altri">
-          ${prec ? `<a href="#${esc(prec.id)}">← Precedente<b>${esc(prec.titolo)}</b></a>` : ""}
-          ${succ ? `<a class="succ" href="#${esc(succ.id)}">Successivo →<b>${esc(succ.titolo)}</b></a>` : ""}
+          ${prec ? `<a href="#${esc(prec.id)}">${L.prec}<b>${esc(prec.titolo)}</b></a>` : ""}
+          ${succ ? `<a class="succ" href="#${esc(succ.id)}">${L.succ}<b>${esc(succ.titolo)}</b></a>` : ""}
         </div>`;
       scheda.querySelectorAll(".foto button[data-n]").forEach(b => b.addEventListener("click", () => apri(foto, +b.dataset.n)));
-      const prima = Array.from({ length: p.prima || 0 }, (_, n) => `img/progetti/${p.id}/prima-${String(n + 1).padStart(2, "0")}.jpg`);
+      const prima = Array.from({ length: p.prima || 0 }, (_, n) => `${BASE}img/progetti/${p.id}/prima-${String(n + 1).padStart(2, "0")}.jpg`);
       scheda.querySelectorAll(".foto button[data-p]").forEach(b => b.addEventListener("click", () => apri(prima, +b.dataset.p)));
       window.scrollTo(0, 0);
     };
@@ -95,8 +114,8 @@
     const v = document.createElement("div");
     v.className = "visore";
     v.setAttribute("role", "dialog");
-    v.setAttribute("aria-label", "Foto del progetto");
-    v.innerHTML = `<img alt=""><button class="chiudi" aria-label="Chiudi">×</button><button class="prec" aria-label="Foto precedente">‹</button><button class="succ" aria-label="Foto successiva">›</button><div class="num"></div>`;
+    v.setAttribute("aria-label", L.visore);
+    v.innerHTML = `<img alt=""><button class="chiudi" aria-label="${L.chiudi}">×</button><button class="prec" aria-label="${L.fPrec}">‹</button><button class="succ" aria-label="${L.fSucc}">›</button><div class="num"></div>`;
     document.body.append(v);
     let lista = [], att = 0;
     const vai = n => { att = (n + lista.length) % lista.length; v.querySelector("img").src = lista[att]; v.querySelector(".num").textContent = `${att + 1} / ${lista.length}`; };
@@ -127,7 +146,13 @@
   if (!piede || document.querySelector(".contatti")) return;
   const s = document.createElement("section");
   s.className = "invito";
-  s.innerHTML = `<div class="wrap">
+  s.innerHTML = document.documentElement.lang === "en" ? `<div class="wrap">
+    <div><div class="etichetta">Contact</div>
+    <h2>Have a space you want to add value to?</h2>
+    <p>Shops, restaurants and homes: projects designed around the experience of the people who use them and the value of the property. Tell me about your project.</p></div>
+    <div class="azioni"><a class="bottone" href="contact.html">Get in touch</a>
+    <a class="link" href="mailto:federicaruggi@hotmail.it?subject=Project%20enquiry">federicaruggi@hotmail.it</a></div>
+  </div>` : `<div class="wrap">
     <div><div class="etichetta">Contatti</div>
     <h2>Hai uno spazio da valorizzare?</h2>
     <p>Negozi, ristoranti e residenze: progetti pensati per l'esperienza di chi li vive e per il valore dell'immobile. Raccontami il tuo progetto.</p></div>
