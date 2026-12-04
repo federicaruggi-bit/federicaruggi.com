@@ -26,8 +26,8 @@ const PROGETTI = [
     titolo: "Nuova Ottica", luogo: "Maranello (Modena)", anno: "", superficie: "",
     prestazioni: "Progettazione d'interni · Arredi su misura",
     stato: "Progetto realizzato",
-    descrizione: "Uno spazio luminoso e ordinato, pensato per accompagnare il cliente dalla vetrina al banco. Le quinte in metallo dorato filtrano la luce delle vetrine, le nicchie in noce con ripiani retroilluminati mettono in scena le collezioni e il banco curvo in pietra diventa il punto d'incontro al centro del negozio.\n\nL'area vision care, segnata dal fondo rosso, e gli spazi dedicati ai brand completano un percorso chiaro, che valorizza il prodotto e l'esperienza d'acquisto.",
-    foto: 7 },
+    descrizione: "Uno spazio luminoso e ordinato, pensato per accompagnare il cliente dalla vetrina alla consulenza. Le quinte in metallo dorato filtrano la luce delle vetrine, mentre le nicchie in noce con ripiani retroilluminati mettono in scena le collezioni.\n\nSotto i ripiani, cassetti con vassoi su misura custodiscono e presentano gli occhiali; l'area private consulting, segnata dalla luce scultorea a spirale, completa un percorso chiaro che valorizza il prodotto e l'esperienza d'acquisto.",
+    foto: 10, larghe: [1, 10] },
 
   // ---------- RISTORANTI ----------
   // (nessun progetto per ora)
