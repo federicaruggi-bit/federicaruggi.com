@@ -27,7 +27,7 @@ const PROGETTI = [
     prestazioni: "Progettazione d'interni · Arredi su misura",
     stato: "Progetto realizzato",
     descrizione: "Uno spazio luminoso e ordinato, pensato per accompagnare il cliente dalla vetrina alla consulenza. Le quinte in metallo dorato filtrano la luce delle vetrine, mentre le nicchie in noce con ripiani retroilluminati mettono in scena le collezioni.\n\nSotto i ripiani, cassetti con vassoi su misura custodiscono e presentano gli occhiali; l'area private consulting, segnata dalla luce scultorea a spirale, completa un percorso chiaro che valorizza il prodotto e l'esperienza d'acquisto.",
-    foto: 10, larghe: [1, 10] },
+    foto: 13, larghe: [1, 4, 13] },
 
   // ---------- RISTORANTI ----------
   // (nessun progetto per ora)
