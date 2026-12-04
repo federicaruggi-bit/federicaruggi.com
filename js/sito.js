@@ -47,7 +47,7 @@
     const cat = griglia.dataset.categoria, elenco = PROGETTI.filter(p => p.categoria === cat);
     griglia.innerHTML = elenco.length ? elenco.map(p => `
       <a class="card" href="progetto.html#${esc(p.id)}">
-        <div class="ph"><img src="${esc(fotoDi(p)[0])}" alt="${esc(p.titolo)}, ${esc(p.luogo)}" loading="lazy"></div>
+        <div class="ph"><img src="${esc(fotoDi(p)[0])}"${p.centro ? ` style="object-position:${esc(p.centro)}"` : ""} alt="${esc(p.titolo)}, ${esc(p.luogo)}" loading="lazy"></div>
         <h2>${esc(p.titolo)}</h2>
         <p>${esc(p.luogo)}${p.anno ? ", " + esc(p.anno) : ""}${p.superficie ? " · " + esc(p.superficie) : ""}</p>
       </a>`).join("") : `<p class="vuoto">Nuovi progetti in arrivo.</p>`;
