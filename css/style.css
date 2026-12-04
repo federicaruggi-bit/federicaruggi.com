@@ -2,7 +2,7 @@
 VOICE: quiet, precise, residential luxury; the projects speak.
 IDEA: the studio's own portfolio PDF turned into pages: white sheet, charcoal spine on the left edge, gold tracked labels.
 PICTURE: project photographs and drawings at their own proportions, never cropped on the project page.
-COLOUR and TYPE: white, charcoal #3a3632, gold #a8875a, logo taupe #a39480; Libre Caslon Display titles, Libre Caslon Text body, no coloured accent words, Montserrat tracked caps for menu/labels, Poppins logo.
+COLOUR and TYPE: white, charcoal #3a3632, gold #a8875a, logo taupe #a39480; Helvetica-style grotesque (Helvetica Neue / Arimo) for titles and text, bold caps labels like an art magazine, Poppins logo, Montserrat tracked caps for menu/labels, Poppins logo.
 LAYOUT: logo left, sections right; 3-column grid, 2 under 900px, 1 under 600px.
 */
 :root{color-scheme:light dark;
@@ -10,7 +10,7 @@ LAYOUT: logo left, sections right; 3-column grid, 2 under 900px, 1 under 600px.
   --soft:light-dark(#7c766f,#a19c95);--rule:light-dark(#e6e3df,#2f2d2b);
   --tile:light-dark(#f3f2f0,#201f1e);--carbone:#3a3632;
   --oro:light-dark(#a8875a,#c2a273);--tortora:light-dark(#a39480,#b9aa95);
-  --serif:"Libre Caslon Text",Georgia,serif;--display:"Libre Caslon Display","Libre Caslon Text",Georgia,serif;--sans:"Montserrat","Helvetica Neue",Arial,sans-serif}
+  --serif:"Helvetica Neue",Helvetica,"Arimo",Arial,sans-serif;--display:var(--serif);--sans:var(--serif)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
@@ -175,3 +175,20 @@ h1,h2,.card h2,.altri a b,.pilastri b,.competenze b{font-family:var(--display);f
 .studio p{font-size:17px}
 .contatti dd{font-size:17.5px}
 .citazione p{font-family:var(--display);font-style:normal}
+
+/* stile rivista d'arte: grottesco tipo Helvetica, etichette in maiuscolo neretto */
+body{font-size:17px;line-height:1.6;letter-spacing:0}
+h1,h2,.card h2,.altri a b,.pilastri b,.competenze b,.citazione p{font-weight:400;letter-spacing:-.01em}
+.hero h1{font-size:clamp(32px,4.2vw,54px);line-height:1.12}
+.intro h1,.testa h1,.studio h1,.contatti .pannello h1{font-size:clamp(32px,4.2vw,50px);line-height:1.12}
+.card h2{font-size:22px;line-height:1.25}
+.etichetta,nav.menu,.scheda dt,.contatti dt,.studio .ruolo,.card p,.indietro,.altri a,footer.piede{font-weight:700;letter-spacing:.04em}
+.etichetta{font-size:12px;color:var(--ink)}
+nav.menu{font-size:12px}
+.scheda dt,.contatti dt{font-size:11px}
+.card p{font-size:11px;color:var(--soft)}
+.descr,.intro p,.hero>p,.studio p{font-size:17px}
+.pilastri li,.competenze li{font-size:15px}
+.pilastri b,.competenze b{font-size:21px}
+.citazione p{font-size:clamp(22px,2.6vw,32px);line-height:1.3}
+footer.piede{font-size:11px}
