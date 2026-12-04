@@ -198,7 +198,8 @@ footer.piede{font-size:11px}
 .foto button{grid-column:span 3}
 .foto .terzo{grid-column:span 2}
 .foto .larga{grid-column:1/-1}
-@media (max-width:640px){.foto{grid-template-columns:minmax(0,1fr)}.foto button,.foto .terzo{grid-column:1/-1}}
+.foto .grande{grid-column:2/span 4}
+@media (max-width:640px){.foto{grid-template-columns:minmax(0,1fr)}.foto button,.foto .terzo,.foto .grande{grid-column:1/-1}}
 
 /* foto "prima dell'intervento", più piccole */
 .prima{max-width:640px;padding-bottom:clamp(40px,5vw,72px)}
