@@ -49,7 +49,7 @@ const PROGETTI = [
     prestazioni: "Progettazione d'interni · Arredi su misura",
     stato: "Progetto realizzato",
     descrizione: "Un ristorante dall'atmosfera calda e raccolta, dove l'accoglienza inizia dall'ingresso: il banco reception in onice retroilluminato, le pareti rivestite in fibra naturale e la teca con profili dorati che, sopra una base in noce, espone una scultura e introduce alla sala.\n\nI tavoli su misura in noce, con il disegno delle venature a cornice e l'inserto in onice verde, dialogano con le sedute imbottite nei toni del grigio, le tende leggere e una luce d'accento studiata per la sera; le vetrine per i vini completano uno spazio elegante, pensato per l'esperienza dell'ospite e per il valore del locale.",
-    foto: 15, larghe: [1, 4, 7, 15], terzi: [8, 9, 10] },
+    foto: 16, larghe: [3, 6, 9, 16], centro: "50% 28%" },
 
   // ---------- RESIDENZIALE ----------
   { id: "villa-begnoni", categoria: "residenziale",
