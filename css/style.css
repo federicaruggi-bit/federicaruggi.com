@@ -2,7 +2,7 @@
 VOICE: quiet, precise, residential luxury; the projects speak.
 IDEA: the studio's own portfolio PDF turned into pages: white sheet, charcoal spine on the left edge, gold tracked labels.
 PICTURE: project photographs and drawings at their own proportions, never cropped on the project page.
-COLOUR and TYPE: white, charcoal #3a3632, gold #a8875a, logo taupe #a39480; Caladea titles, Open Sans text, Poppins logo.
+COLOUR and TYPE: white, charcoal #3a3632, gold #a8875a, logo taupe #a39480; EB Garamond text and titles (italic accents), Montserrat tracked caps for menu/labels, Poppins logo.
 LAYOUT: logo left, sections right; 3-column grid, 2 under 900px, 1 under 600px.
 */
 :root{color-scheme:light dark;
@@ -10,7 +10,7 @@ LAYOUT: logo left, sections right; 3-column grid, 2 under 900px, 1 under 600px.
   --soft:light-dark(#7c766f,#a19c95);--rule:light-dark(#e6e3df,#2f2d2b);
   --tile:light-dark(#f3f2f0,#201f1e);--carbone:#3a3632;
   --oro:light-dark(#a8875a,#c2a273);--tortora:light-dark(#a39480,#b9aa95);
-  --serif:"Caladea",Cambria,Georgia,serif;--sans:"Open Sans",system-ui,"Helvetica Neue",Arial,sans-serif}
+  --serif:"EB Garamond",Garamond,"Times New Roman",serif;--sans:"Montserrat","Helvetica Neue",Arial,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
@@ -133,3 +133,32 @@ footer.piede a:hover{color:#fff}
 .competenze ul{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}
 @media(max-width:900px){.pilastri,.competenze ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.pilastri,.competenze ul{grid-template-columns:minmax(0,1fr)}}
+
+/* tipografia: Garamond per i testi, maiuscoletto spaziato per menu ed etichette */
+body{font:400 18px/1.6 var(--serif)}
+h1,h2{font-weight:400;letter-spacing:-.005em}
+.caps,nav.menu,.etichetta,.card p,.scheda dt,.indietro,.altri a,footer.piede,.contatti dt,.studio .ruolo,.visore .num{font-family:var(--sans);text-transform:uppercase;letter-spacing:.15em}
+nav.menu{font-size:11.5px;font-weight:600}
+.etichetta{font-size:11px;font-weight:600;letter-spacing:.22em}
+.card h2{font-style:italic;font-size:24px}
+.card p{font-size:10.5px;font-weight:500;margin-top:4px}
+.scheda{font-size:17px;align-items:baseline}
+.scheda dt{font-size:10.5px;font-weight:600}
+.indietro{font-size:11px;font-weight:500}
+.altri a{font-size:10.5px;font-weight:500}
+.altri a b{font-style:italic;font-size:22px;letter-spacing:0;text-transform:none}
+.descr{font-size:19px}
+.intro p,.hero>p{font-size:19px}
+.pilastri li,.competenze li{font-size:17px}
+.pilastri b,.competenze b{font-size:24px}
+.studio p{font-size:18.5px}
+.studio .ruolo{font-size:11px;font-weight:600}
+.citazione p{font-style:italic}
+.citazione em{font-style:normal}
+.hero h1 em{font-style:italic}
+.contatti dt{font-size:10.5px;font-weight:600}
+.contatti dd{font-size:19px}
+.contatti .pannello p{font-style:italic;font-size:20px}
+footer.piede{font-size:10.5px;font-weight:500}
+footer.piede em{font-style:normal;letter-spacing:.15em}
+.vuoto{font-style:italic}
