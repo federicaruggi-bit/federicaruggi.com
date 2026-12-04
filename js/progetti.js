@@ -79,7 +79,7 @@ const PROGETTI = [
     prestazioni: "Progettazione d'interni · Arredi su misura",
     stato: "Progetto realizzato",
     descrizione: "La riqualificazione di un appartamento in un palazzo storico, ripensato come un unico grande open space tra soggiorno, zona pranzo e cucina. Il parquet in rovere a spina di pesce unisce gli ambienti, mentre pareti nei toni del greige, tende leggere in lino e luce naturale creano un'atmosfera calma e luminosa.\n\nIl tavolo in legno massello, sotto tre sospensioni lineari, diventa il centro della casa; la nicchia studio con mensole su misura in rovere valorizza il capitello originale, e la cucina con isola dal piano nero completa uno spazio contemporaneo, pensato per essere vissuto e per accrescere il valore dell'immobile.",
-    foto: 9, larghe: [], terzi: [7, 8, 9] },
+    foto: 9, larghe: [], terzi: [7, 8, 9], centro: "50% 55%" },
   { id: "villa-gardini", categoria: "residenziale",
     titolo: "Villa Gardini", luogo: "Desenzano del Garda", anno: "", superficie: "",
     prestazioni: "Interior architecture e direzione artistica · Progetto realizzato",
