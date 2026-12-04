@@ -34,7 +34,7 @@ const PROGETTI = [
     prestazioni: "Progettazione d'interni · Arredi su misura",
     stato: "Progetto realizzato",
     descrizione: "Un ambiente caldo e accogliente, costruito attorno a un ritmo di nicchie ad arco. Ogni arco accoglie ripiani retroilluminati e mobili sospesi in legno, alternati a grandi specchi ovali scanditi da profili dorati.\n\nAl centro, il banco circolare con piano in pietra e base in ottone e il lampadario scultoreo diventano il punto di riferimento dello spazio; l'area vision care, con il banco in travertino, completa un percorso chiaro ed elegante.",
-    foto: 9, larghe: [1, 4, 7, 8, 9] },
+    foto: 9, larghe: [3, 7, 8, 9], terzi: [4, 5, 6], centro: "50% 15%" },
 
   { id: "ottica-zambrelli-sorbolo", categoria: "retail",
     titolo: "Ottica Zambrelli", luogo: "Sorbolo (Parma)", anno: "", superficie: "",
