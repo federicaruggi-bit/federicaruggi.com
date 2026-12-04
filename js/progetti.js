@@ -68,7 +68,7 @@ const PROGETTI = [
     titolo: "Villa", luogo: "Como", anno: "", superficie: "",
     prestazioni: "Arredi su misura, selezione arredi e illuminazione",
     descrizione: "Arredi su misura e selezione di arredi e luci per una villa a doppia altezza: la scala a sbalzo in legno, l'isola della cucina con fronte dorato, il camino sospeso e la piscina illuminata.",
-    foto: 10, centro: "50% 62%" },
+    foto: 6, larghe: [1, 4], centro: "50% 62%" },
   { id: "appartamento-cernobbio", categoria: "residenziale",
     titolo: "Appartamento", luogo: "Cernobbio (Como)", anno: "", superficie: "",
     prestazioni: "Progettazione d'interni · Arredo e home staging",
