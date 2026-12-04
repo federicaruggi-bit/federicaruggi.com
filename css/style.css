@@ -64,7 +64,7 @@ h1,h2{font-family:var(--serif);font-weight:400;color:var(--ink)}
 .foto button{all:unset;cursor:zoom-in;display:block;width:100%;background:var(--tile)}
 .foto button:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
 .foto img{width:100%;height:auto}
-.foto button:first-child{grid-column:1/-1}
+.foto .larga{grid-column:1/-1}
 .altri{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--rule);padding:22px 0 60px;font-size:14px}
 .altri a{padding:10px 0;color:var(--soft)}.altri a:hover{color:var(--oro)}
 .altri a b{display:block;font:400 20px/1.3 var(--serif);color:var(--ink)}

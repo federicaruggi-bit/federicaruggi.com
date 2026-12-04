@@ -9,6 +9,8 @@
   prestazioni: cosa ha fatto lo studio (facoltativo)
   foto:        quante foto ci sono nella cartella, chiamate 01.jpg, 02.jpg, 03.jpg…
                La prima è la copertina.
+  larghe:      (facoltativo) i numeri delle foto da mostrare a tutta larghezza,
+               per esempio [1, 6, 11]. Se manca, solo la prima è a tutta larghezza.
   Campi vuoti ("") non vengono mostrati.
 */
 const PROGETTI = [
@@ -17,7 +19,7 @@ const PROGETTI = [
     titolo: "Nuova Ottica", luogo: "Langhirano (Parma)", anno: "", superficie: "",
     prestazioni: "Progetto d'interni, arredi su misura · Progetto realizzato",
     descrizione: "Progetto d'interni per un negozio di ottica. Al centro c'è il banco accoglienza ovale, disegnato su misura con piano in cristallo extrachiaro acidato, finiture in metallo verniciato effetto ottone, Fenix beige e un inserto in ecopelle turchese. Intorno, espositori a tutta altezza in metallo dorato e noce, nicchie ad arco illuminate e l'angolo dedicato a Ray-Ban. Le insegne retroilluminate e le vetrine aprono il negozio sulla piazza.",
-    foto: 13 },
+    foto: 15, larghe: [1, 6, 11] },
 
   // ---------- RISTORANTI ----------
   // (nessun progetto per ora)

@@ -79,7 +79,7 @@
           </div>
           <div class="descr">${String(p.descrizione || "").split(/\n\s*\n/).map(t => `<p>${esc(t)}</p>`).join("")}</div>
         </div>
-        <div class="foto">${foto.map((f, n) => `<button type="button" data-n="${n}" aria-label="Apri foto ${n + 1}"><img src="${esc(f)}" alt="${esc(p.titolo)}, foto ${n + 1}" ${n ? 'loading="lazy"' : ""}></button>`).join("")}</div>
+        <div class="foto">${foto.map((f, n) => `<button type="button" data-n="${n}"${(p.larghe || [1]).includes(n + 1) ? ' class="larga"' : ""} aria-label="Apri foto ${n + 1}"><img src="${esc(f)}" alt="${esc(p.titolo)}, foto ${n + 1}" ${n ? 'loading="lazy"' : ""}></button>`).join("")}</div>
         <div class="altri">
           ${prec ? `<a href="#${esc(prec.id)}">← Precedente<b>${esc(prec.titolo)}</b></a>` : ""}
           ${succ ? `<a class="succ" href="#${esc(succ.id)}">Successivo →<b>${esc(succ.titolo)}</b></a>` : ""}
