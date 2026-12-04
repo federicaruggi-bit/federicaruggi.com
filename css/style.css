@@ -192,3 +192,10 @@ nav.menu{font-size:12px}
 .pilastri b,.competenze b{font-size:21px}
 .citazione p{font-size:clamp(22px,2.6vw,32px);line-height:1.3}
 footer.piede{font-size:11px}
+
+/* galleria a 6 colonne: foto normali a metà, "terzo" per tre foto affiancate */
+.foto{grid-template-columns:repeat(6,minmax(0,1fr))}
+.foto button{grid-column:span 3}
+.foto .terzo{grid-column:span 2}
+.foto .larga{grid-column:1/-1}
+@media (max-width:640px){.foto{grid-template-columns:minmax(0,1fr)}.foto button,.foto .terzo{grid-column:1/-1}}
