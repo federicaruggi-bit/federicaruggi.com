@@ -36,7 +36,10 @@
     return "data:image/svg+xml," + encodeURIComponent(s);
   }
 
-  const fotoDi = p => p.foto && p.foto.length ? p.foto : [1, 2, 3, 4, 5].map(i => segnaposto(p.id + i, p.categoria));
+  const fotoDi = p => typeof p.foto === "number" && p.foto > 0
+    ? Array.from({ length: p.foto }, (_, i) => `img/progetti/${p.id}/${String(i + 1).padStart(2, "0")}.jpg`)
+    : Array.isArray(p.foto) && p.foto.length ? p.foto
+    : [1, 2, 3, 4, 5].map(i => segnaposto(p.id + i, p.categoria));
 
   /* ---------- pagina di categoria ---------- */
   const griglia = document.querySelector("[data-categoria]");
@@ -46,7 +49,7 @@
       <a class="card" href="progetto.html#${esc(p.id)}">
         <div class="ph"><img src="${esc(fotoDi(p)[0])}" alt="${esc(p.titolo)}, ${esc(p.luogo)}" loading="lazy"></div>
         <h2>${esc(p.titolo)}</h2>
-        <p>${esc(p.luogo)}${p.anno ? ", " + esc(p.anno) : ""}</p>
+        <p>${esc(p.luogo)}${p.anno ? ", " + esc(p.anno) : ""}${p.superficie ? " · " + esc(p.superficie) : ""}</p>
       </a>`).join("") : `<p class="vuoto">Nuovi progetti in arrivo.</p>`;
   }
 
@@ -65,14 +68,14 @@
       const prec = fratelli[i - 1], succ = fratelli[i + 1];
       document.title = `${p.titolo}, ${p.luogo} · Federica Ruggi Architetti`;
       document.querySelectorAll("nav.menu a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === c.pagina));
-      const righe = [["Categoria", c.nome], ["Luogo", p.luogo], ["Anno", p.anno], ["Superficie", p.superficie]].filter(r => r[1]);
+      const righe = [["Luogo", p.luogo], ["Anno", p.anno], ["Superficie", p.superficie], ["Prestazioni", p.prestazioni]].filter(r => r[1]);
       scheda.innerHTML = `
         <a class="indietro" href="${c.pagina}">← ${esc(c.nome)}</a>
         <div class="testa">
           <div>
+            <div class="etichetta">${c.num} | ${esc(c.nome)}</div>
             <h1>${esc(p.titolo)}</h1>
-            <div class="luogo">${esc(p.luogo)}</div>
-            <dl class="scheda">${righe.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+                        <dl class="scheda">${righe.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
           </div>
           <div class="descr">${String(p.descrizione || "").split(/\n\s*\n/).map(t => `<p>${esc(t)}</p>`).join("")}</div>
         </div>

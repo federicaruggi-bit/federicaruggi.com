@@ -1,103 +1,119 @@
 /*
-VOICE: quiet, precise, classic architecture portfolio; the projects speak.
-IDEA: a printed architecture monograph: white page, a fine rule, photographs in a measured grid.
-PICTURE: project photographs fill the grid (4:3), captions small beneath.
-COLOUR and TYPE: from the logo: white ground, near-black ink, taupe #a89580 accent; Jost light, wide-tracked name.
-LAYOUT: name left, sections right; 3-column grid, 2 under 900px, 1 under 600px.
+VOICE: quiet, precise, residential luxury; the projects speak.
+IDEA: the studio's own portfolio PDF turned into pages: white sheet, charcoal spine on the left edge, gold tracked labels.
+PICTURE: project photographs and drawings at their own proportions, never cropped on the project page.
+COLOUR and TYPE: white, charcoal #3a3632, gold #a8875a, logo taupe #a39480; Caladea titles, Open Sans text, Poppins logo.
+LAYOUT: logo left, sections right; 3-column grid, 2 under 900px, 1 under 600px.
 */
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#141413);--ink:light-dark(#1b1b1a,#ecebe7);
-  --soft:light-dark(#77746e,#9d9a93);--rule:light-dark(#e4e2de,#2d2c2a);
-  --tile:light-dark(#f2f0ec,#1e1d1c);--taupe:light-dark(#a08b74,#b9a68f)}
+  --bg:light-dark(#ffffff,#171615);--ink:light-dark(#2b2825,#ecebe7);
+  --soft:light-dark(#7c766f,#a19c95);--rule:light-dark(#e6e3df,#2f2d2b);
+  --tile:light-dark(#f3f2f0,#201f1e);--carbone:#3a3632;
+  --oro:light-dark(#a8875a,#c2a273);--tortora:light-dark(#a39480,#b9aa95);
+  --serif:"Caladea",Cambria,Georgia,serif;--sans:"Open Sans",system-ui,"Helvetica Neue",Arial,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 "Jost",system-ui,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;padding-left:var(--dorso,0px)}
+/* il "dorso" scuro sul bordo sinistro, come nel portfolio */
+body::before{content:"";position:fixed;left:0;top:0;bottom:0;width:var(--dorso,0px);background:var(--carbone);z-index:20}
+@media(min-width:900px){body{--dorso:14px}}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 .wrap{width:100%;max-width:1320px;margin:0 auto;padding-inline:max(4vw,18px)}
+.etichetta{font:700 12px/1.4 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--oro);margin-bottom:14px}
 
 /* intestazione */
-header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;min-height:76px;padding-block:14px}
-.logo{display:inline-flex;flex-direction:column;align-items:center;line-height:1;padding:4px 0}
-.logo b{font-weight:300;font-size:clamp(15px,1.6vw,19px);letter-spacing:.48em;margin-right:-.48em;text-transform:uppercase}
-.logo span{margin-top:9px;font-weight:600;font-size:clamp(10px,.9vw,11.5px);letter-spacing:.08em;text-transform:uppercase;color:var(--taupe)}
-nav.menu{display:flex;flex-wrap:wrap;gap:4px 26px;font-size:15px}
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;min-height:80px;padding-block:14px}
+.logo{display:inline-flex;flex-direction:column;align-items:center;line-height:1;padding:4px 0;font-family:"Poppins",var(--sans)}
+.logo b{font-weight:300;font-size:clamp(15px,1.6vw,19px);letter-spacing:.5em;margin-right:-.5em;text-transform:uppercase}
+.logo span{margin-top:9px;font-weight:600;font-size:clamp(10px,.9vw,11.5px);letter-spacing:.06em;text-transform:uppercase;color:var(--tortora)}
+nav.menu{display:flex;flex-wrap:wrap;gap:4px 26px;font-size:14px}
 nav.menu a{padding:10px 0;color:var(--soft);border-bottom:1px solid transparent;transition:color .2s}
 nav.menu a:hover{color:var(--ink)}
-nav.menu a[aria-current]{color:var(--ink);border-bottom-color:var(--taupe)}
+nav.menu a[aria-current]{color:var(--ink);border-bottom-color:var(--oro)}
 nav.menu .sep{width:1px;background:var(--rule);margin:8px 2px}
 
 main{flex:1}
+h1,h2{font-family:var(--serif);font-weight:400;color:var(--ink)}
 
 /* pagina categoria */
-.intro{padding:clamp(34px,5vw,64px) 0 clamp(22px,3vw,36px);display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap}
-.intro h1{margin:0;font-weight:300;font-size:clamp(32px,4.4vw,48px);line-height:1.05}
-.intro p{margin:0;color:var(--soft);max-width:46ch}
-.griglia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(18px,2vw,28px);padding-bottom:clamp(48px,6vw,90px)}
+.intro{padding:clamp(36px,5vw,70px) 0 clamp(24px,3vw,40px)}
+.intro h1{margin:0;font-size:clamp(34px,4.6vw,52px);line-height:1.05}
+.intro p{margin:12px 0 0;color:var(--soft);max-width:60ch}
+.griglia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,3vw,46px) clamp(18px,2vw,28px);padding-bottom:clamp(48px,6vw,90px)}
 .card{display:block}
 .card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--tile)}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .3s}
 .card:hover img,.card:focus-visible img{transform:scale(1.035);opacity:.92}
-.card h2{margin:14px 0 2px;font-weight:400;font-size:17px;line-height:1.3}
-.card p{margin:0;font-size:14px;color:var(--soft)}
-.vuoto{padding:40px 0 90px;color:var(--soft)}
-.nota{font-size:13px;color:var(--soft);padding-bottom:28px}
+.card h2{margin:16px 0 2px;font-size:22px;line-height:1.2}
+.card p{margin:0;font-size:14px;color:var(--oro)}
+.vuoto{padding:30px 0 90px;color:var(--soft);font-family:var(--serif);font-size:22px}
 
 /* pagina progetto */
-.indietro{display:inline-block;margin-top:28px;font-size:14px;color:var(--soft);padding:10px 0}
-.indietro:hover{color:var(--taupe)}
-.testa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 64px;padding:18px 0 clamp(28px,4vw,48px)}
-.testa h1{margin:0 0 6px;font-weight:300;font-size:clamp(32px,4.4vw,50px);line-height:1.05;text-wrap:balance}
-.testa .luogo{color:var(--soft);font-size:17px}
-.scheda{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 26px;margin:22px 0 0;font-size:15px}
-.scheda dt{color:var(--taupe)}.scheda dd{margin:0}
+.indietro{display:inline-block;margin-top:26px;font-size:14px;color:var(--soft);padding:10px 0}
+.indietro:hover{color:var(--oro)}
+.testa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 64px;padding:18px 0 clamp(30px,4vw,52px)}
+.testa h1{margin:0;font-size:clamp(34px,4.6vw,54px);line-height:1.05;text-wrap:balance}
+.scheda{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 26px;margin:26px 0 0;font-size:15px}
+.scheda dt{color:var(--oro)}.scheda dd{margin:0}
 .descr{font-size:17px;max-width:62ch;align-self:end}
 .descr p{margin:0 0 1em}
-.foto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);padding-bottom:clamp(40px,5vw,72px)}
-.foto button{all:unset;cursor:zoom-in;display:block;background:var(--tile);aspect-ratio:4/3;overflow:hidden}
-.foto button:first-child{grid-column:1/-1;aspect-ratio:16/9}
-.foto button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.foto img{width:100%;height:100%;object-fit:cover}
-.altri{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--rule);padding:22px 0 60px;font-size:15px}
-.altri a{padding:10px 0;color:var(--soft)}.altri a:hover{color:var(--ink)}
-.altri a b{display:block;font-weight:400;color:var(--ink)}
+.foto{columns:2;column-gap:clamp(12px,1.6vw,22px);padding-bottom:clamp(40px,5vw,72px)}
+.foto button{all:unset;cursor:zoom-in;display:block;width:100%;margin-bottom:clamp(12px,1.6vw,22px);break-inside:avoid;background:var(--tile)}
+.foto button:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+.foto img{width:100%;height:auto}
+.altri{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--rule);padding:22px 0 60px;font-size:14px}
+.altri a{padding:10px 0;color:var(--soft)}.altri a:hover{color:var(--oro)}
+.altri a b{display:block;font:400 20px/1.3 var(--serif);color:var(--ink)}
 .altri .succ{text-align:right;margin-left:auto}
 
 /* visore foto */
 .visore{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bg) 97%,transparent);display:none;align-items:center;justify-content:center;padding:64px 70px}
 .visore.aperto{display:flex}
 .visore img{max-width:100%;max-height:100%;object-fit:contain}
-.visore button{position:absolute;background:none;border:0;color:var(--ink);font:300 30px/1 inherit;width:52px;height:52px;cursor:pointer}
+.visore button{position:absolute;background:none;border:0;color:var(--ink);font:300 30px/1 var(--sans);width:52px;height:52px;cursor:pointer}
 .visore .chiudi{top:12px;right:14px}
 .visore .prec{left:10px;top:50%;translate:0 -50%}
 .visore .succ{right:10px;top:50%;translate:0 -50%}
 .visore .num{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:14px;color:var(--soft)}
 
-/* studio e contatti */
-.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 72px;padding:clamp(34px,5vw,64px) 0 clamp(48px,6vw,90px);align-items:start}
-.studio .ritratto{aspect-ratio:4/5;background:var(--tile);overflow:hidden}
-.studio .ritratto img{width:100%;height:100%;object-fit:cover}
-.studio h1{margin:0 0 22px;font-weight:300;font-size:clamp(32px,4.4vw,48px);line-height:1.05}
-.studio p{font-size:17px;max-width:60ch;margin:0 0 1em}
-.contatti dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 30px;font-size:17px;margin:0}
-.contatti dt{color:var(--taupe)}.contatti dd{margin:0}
-.contatti a{border-bottom:1px solid var(--rule)}.contatti a:hover{border-color:var(--taupe)}
+/* studio */
+.studio{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 64px;padding:clamp(36px,5vw,70px) 0 clamp(48px,6vw,90px);align-items:center}
+.studio img{width:100%;height:auto}
+.studio h1{margin:0 0 22px;font-size:clamp(34px,4.6vw,52px);line-height:1.05}
+.studio p{font-size:16.5px;max-width:60ch;margin:0 0 1.1em}
+.citazione{border-top:1px solid var(--rule);padding:clamp(40px,6vw,80px) 0 clamp(50px,7vw,96px);text-align:center}
+.citazione p{margin:0 auto;max-width:30ch;font:400 clamp(24px,3vw,36px)/1.3 var(--serif);text-wrap:balance}
+.citazione em{color:var(--oro)}
 
-footer.piede{border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}
-footer.piede .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-block:26px}
-footer.piede a:hover{color:var(--ink)}
+/* contatti: pannello scuro + elenco, come nel portfolio */
+.contatti{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);margin:clamp(28px,4vw,56px) 0 clamp(48px,6vw,90px);min-height:420px}
+.contatti .pannello{background:var(--carbone);color:#f1eee9;padding:clamp(28px,4vw,56px)}
+.contatti .pannello h1{color:#fff;margin:0 0 14px;font-size:clamp(34px,4.6vw,52px);line-height:1.05}
+.contatti .pannello p{margin:0;font-size:18px}
+.contatti dl{margin:0;align-self:center;padding:clamp(28px,4vw,56px)}
+.contatti dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 20px;border-bottom:1px solid var(--ink);padding:18px 0 10px}
+.contatti dt{color:var(--oro);font-size:14px}.contatti dd{margin:0;font-size:17px;overflow-wrap:anywhere}
+.contatti dd a:hover{color:var(--oro)}
+
+footer.piede{background:var(--carbone);color:#d9d4cd;font-size:13px}
+footer.piede .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-block:24px}
+footer.piede em{letter-spacing:.06em}
+footer.piede a:hover{color:#fff}
 
 @media(max-width:900px){
   .griglia{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .testa,.studio{grid-template-columns:minmax(0,1fr)}
+  .testa,.studio,.contatti{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
-  .griglia,.foto{grid-template-columns:minmax(0,1fr)}
-  .foto button:first-child{aspect-ratio:4/3}
-  nav.menu{gap:2px 18px;font-size:14px}
+  .griglia{grid-template-columns:minmax(0,1fr)}
+  .foto{columns:1}
+  nav.menu{gap:2px 18px}
   nav.menu .sep{display:none}
+  .contatti dl{padding-inline:0}
+  .contatti dl div{grid-template-columns:minmax(0,1fr)}
   .visore{padding:56px 8px}
   .visore .prec,.visore .succ{top:auto;bottom:4px;translate:none}
 }

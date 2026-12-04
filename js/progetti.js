@@ -3,64 +3,50 @@
   -------------------
   Per aggiungere un progetto copia un blocco { ... } e cambia i dati.
 
-  categoria: "retail", "ristoranti" oppure "residenziale"
-  id:        nome breve senza spazi né accenti (diventa l'indirizzo della pagina)
-  foto:      percorsi delle immagini, la prima è la copertina.
-             Esempio: ["img/progetti/concept-store-brera/01.jpg", "img/progetti/concept-store-brera/02.jpg"]
-             Se la lista è vuota il sito mostra immagini segnaposto.
-
-  I progetti qui sotto sono ESEMPI da sostituire con quelli veri.
+  categoria:   "retail", "ristoranti" oppure "residenziale"
+  id:          nome breve senza spazi né accenti (diventa l'indirizzo della pagina)
+               e nome della cartella delle foto: img/progetti/<id>/
+  prestazioni: cosa ha fatto lo studio (facoltativo)
+  foto:        quante foto ci sono nella cartella, chiamate 01.jpg, 02.jpg, 03.jpg…
+               La prima è la copertina.
+  Campi vuoti ("") non vengono mostrati.
 */
 const PROGETTI = [
   // ---------- RETAIL ----------
-  { id: "concept-store-brera", categoria: "retail",
-    titolo: "Concept store", luogo: "Milano", anno: "2025", superficie: "180 mq",
-    descrizione: "Uno spazio unico e continuo dove l'allestimento si può ricomporre a ogni stagione. Espositori in rovere e metallo brunito, un pavimento in resina chiaro e una luce diffusa dal soffitto lasciano la scena ai prodotti.",
-    foto: [] },
-  { id: "boutique-gioielli", categoria: "retail",
-    titolo: "Boutique di gioielli", luogo: "Firenze", anno: "2024", superficie: "65 mq",
-    descrizione: "Un piccolo negozio su strada ripensato attorno a un unico bancone in pietra. Le vetrine diventano nicchie illuminate e il retro accoglie una saletta riservata per le consulenze.",
-    foto: [] },
-  { id: "showroom-tessuti", categoria: "retail",
-    titolo: "Showroom tessuti", luogo: "Como", anno: "2023", superficie: "240 mq",
-    descrizione: "Il recupero di un ex laboratorio. Le travi originali restano a vista e campionari scorrevoli a tutta altezza dividono lo spazio senza chiuderlo.",
-    foto: [] },
-  { id: "flagship-calzature", categoria: "retail",
-    titolo: "Negozio di calzature", luogo: "Torino", anno: "2023", superficie: "120 mq",
-    descrizione: "Una galleria di mensole sospese accompagna il cliente dall'ingresso alla zona prova, raccolta attorno a una seduta centrale in legno massello.",
-    foto: [] },
+  { id: "nuova-ottica", categoria: "retail",
+    titolo: "Nuova Ottica", luogo: "Langhirano (Parma)", anno: "", superficie: "",
+    prestazioni: "Progetto d'interni, arredi su misura",
+    descrizione: "Progetto d'interni per un negozio di ottica. Al centro c'è il banco accoglienza ovale, disegnato su misura con piano in cristallo extrachiaro acidato, finiture in metallo verniciato effetto ottone, Fenix beige e un inserto in ecopelle turchese. Intorno, espositori a tutta altezza in metallo dorato e legno.",
+    foto: 3 },
 
   // ---------- RISTORANTI ----------
-  { id: "trattoria-navigli", categoria: "ristoranti",
-    titolo: "Trattoria", luogo: "Milano", anno: "2025", superficie: "150 mq · 60 coperti",
-    descrizione: "Una cucina a vista apre la sala, scandita da sedute imbottite su misura e da una boiserie color terra che rende l'ambiente caldo e raccolto.",
-    foto: [] },
-  { id: "bistrot-lago", categoria: "ristoranti",
-    titolo: "Bistrot sul lago", luogo: "Bellagio", anno: "2024", superficie: "95 mq · 40 coperti",
-    descrizione: "Grandi aperture verso l'acqua e materiali semplici: intonaco, legno chiaro e un lungo bancone in marmo che fa da bar di giorno e da tavolo sociale la sera.",
-    foto: [] },
-  { id: "cocktail-bar", categoria: "ristoranti",
-    titolo: "Cocktail bar", luogo: "Bologna", anno: "2023", superficie: "80 mq",
-    descrizione: "Un ambiente intimo e notturno, costruito attorno al bancone come un piccolo teatro: luci basse, velluti e superfici specchiate.",
-    foto: [] },
+  // (nessun progetto per ora)
 
   // ---------- RESIDENZIALE ----------
-  { id: "appartamento-porta-venezia", categoria: "residenziale",
-    titolo: "Appartamento in un palazzo d'epoca", luogo: "Milano", anno: "2025", superficie: "130 mq",
-    descrizione: "La ristrutturazione di un appartamento anni Trenta. Il parquet originale viene restaurato, mentre una nuova cucina aperta sul soggiorno ridisegna la zona giorno.",
-    foto: [] },
-  { id: "casa-collina", categoria: "residenziale",
-    titolo: "Casa in collina", luogo: "Brianza", anno: "2024", superficie: "210 mq",
-    descrizione: "Una villa degli anni Settanta riaperta verso il giardino: nuove vetrate, un camino passante e una palette di materiali naturali.",
-    foto: [] },
-  { id: "loft-ex-officina", categoria: "residenziale",
-    titolo: "Loft in un'ex officina", luogo: "Bergamo", anno: "2023", superficie: "160 mq",
-    descrizione: "Un soppalco in acciaio e legno ricava la zona notte e lascia libero il volume a doppia altezza del soggiorno.",
-    foto: [] },
+  { id: "villa-begnoni", categoria: "residenziale",
+    titolo: "Villa Begnoni", luogo: "Desenzano del Garda", anno: "", superficie: "",
+    prestazioni: "Concept, layout d'arredo 2D, immagini 3D, disegni tecnici",
+    descrizione: "Progetto d'interni per una villa sul lago: layout d'arredo in scala 1:100 e 1:50, immagini 3D fotorealistiche e sezioni di cucina e soggiorno.\n\nToni chiari, legno e marmo, con la luce integrata nei soffitti a travi e nelle boiserie.",
+    foto: 14 },
+  { id: "villa-cantu", categoria: "residenziale",
+    titolo: "Villa Cantù", luogo: "Como", anno: "", superficie: "",
+    prestazioni: "Arredi su misura, selezione arredi e illuminazione",
+    descrizione: "Arredi su misura e selezione di arredi e luci per una villa a doppia altezza: la scala a sbalzo in legno, l'isola della cucina con fronte dorato, il camino sospeso e la piscina illuminata.",
+    foto: 10 },
+  { id: "appartamento-bianca-maria", categoria: "residenziale",
+    titolo: "Appartamento Bianca Maria", luogo: "Milano", anno: "", superficie: "400 mq",
+    prestazioni: "Progetto illuminotecnico ed elettrico, studio di pareti e soffitti",
+    descrizione: "Un appartamento di 400 mq in viale Bianca Maria. Il progetto comprende la pianta elettrica e illuminotecnica, con luci calde a 2700K e faretti dimmerabili, lo studio dei rivestimenti di pareti e soffitti e gli studi di luce per la camera padronale e il bagno.",
+    foto: 4 },
+  { id: "villa-gardini", categoria: "residenziale",
+    titolo: "Villa Gardini", luogo: "Desenzano del Garda", anno: "", superficie: "",
+    prestazioni: "Interior architecture e direzione artistica · Progetto realizzato",
+    descrizione: "Direzione artistica per gli spazi esterni di una villa: un moodboard dai toni tropicali, gradoni in pietra con luce LED lungo la piscina e una zona lounge tra le palme.",
+    foto: 4 },
 ];
 
 const CATEGORIE = {
-  retail:       { nome: "Retail",       pagina: "index.html",        testo: "Negozi, showroom e spazi commerciali." },
-  ristoranti:   { nome: "Ristoranti",   pagina: "ristoranti.html",   testo: "Ristoranti, bar e locali." },
-  residenziale: { nome: "Residenziale", pagina: "residenziale.html", testo: "Case e appartamenti." },
+  retail:       { nome: "Retail",       num: "01", pagina: "index.html" },
+  ristoranti:   { nome: "Ristoranti",   num: "02", pagina: "ristoranti.html" },
+  residenziale: { nome: "Residenziale", num: "03", pagina: "residenziale.html" },
 };
