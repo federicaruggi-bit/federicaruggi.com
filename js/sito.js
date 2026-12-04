@@ -63,7 +63,7 @@
       const c = CATEGORIE[p.categoria], foto = fotoDi(p);
       const fratelli = PROGETTI.filter(x => x.categoria === p.categoria), i = fratelli.indexOf(p);
       const prec = fratelli[i - 1], succ = fratelli[i + 1];
-      document.title = `${p.titolo}, ${p.luogo} · Federica Ruggi Architetto`;
+      document.title = `${p.titolo}, ${p.luogo} · Federica Ruggi Architetti`;
       document.querySelectorAll("nav.menu a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === c.pagina));
       const righe = [["Categoria", c.nome], ["Luogo", p.luogo], ["Anno", p.anno], ["Superficie", p.superficie]].filter(r => r[1]);
       scheda.innerHTML = `

@@ -2,13 +2,13 @@
 VOICE: quiet, precise, classic architecture portfolio; the projects speak.
 IDEA: a printed architecture monograph: white page, a fine rule, photographs in a measured grid.
 PICTURE: project photographs fill the grid (4:3), captions small beneath.
-COLOUR and TYPE: white ground, near-black ink, warm grey for secondary text; Jost light/regular.
+COLOUR and TYPE: from the logo: white ground, near-black ink, taupe #a89580 accent; Jost light, wide-tracked name.
 LAYOUT: name left, sections right; 3-column grid, 2 under 900px, 1 under 600px.
 */
 :root{color-scheme:light dark;
   --bg:light-dark(#ffffff,#141413);--ink:light-dark(#1b1b1a,#ecebe7);
   --soft:light-dark(#77746e,#9d9a93);--rule:light-dark(#e4e2de,#2d2c2a);
-  --tile:light-dark(#f2f0ec,#1e1d1c)}
+  --tile:light-dark(#f2f0ec,#1e1d1c);--taupe:light-dark(#a08b74,#b9a68f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
@@ -20,13 +20,13 @@ img{display:block;max-width:100%}
 /* intestazione */
 header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;min-height:76px;padding-block:14px}
-.logo{display:flex;flex-direction:column;line-height:1.15}
-.logo b{font-weight:400;font-size:21px;letter-spacing:.02em}
-.logo span{font-size:13px;color:var(--soft)}
+.logo{display:inline-flex;flex-direction:column;align-items:center;line-height:1;padding:4px 0}
+.logo b{font-weight:300;font-size:clamp(15px,1.6vw,19px);letter-spacing:.48em;margin-right:-.48em;text-transform:uppercase}
+.logo span{margin-top:9px;font-weight:600;font-size:clamp(10px,.9vw,11.5px);letter-spacing:.08em;text-transform:uppercase;color:var(--taupe)}
 nav.menu{display:flex;flex-wrap:wrap;gap:4px 26px;font-size:15px}
 nav.menu a{padding:10px 0;color:var(--soft);border-bottom:1px solid transparent;transition:color .2s}
 nav.menu a:hover{color:var(--ink)}
-nav.menu a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+nav.menu a[aria-current]{color:var(--ink);border-bottom-color:var(--taupe)}
 nav.menu .sep{width:1px;background:var(--rule);margin:8px 2px}
 
 main{flex:1}
@@ -47,12 +47,12 @@ main{flex:1}
 
 /* pagina progetto */
 .indietro{display:inline-block;margin-top:28px;font-size:14px;color:var(--soft);padding:10px 0}
-.indietro:hover{color:var(--ink)}
+.indietro:hover{color:var(--taupe)}
 .testa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 64px;padding:18px 0 clamp(28px,4vw,48px)}
 .testa h1{margin:0 0 6px;font-weight:300;font-size:clamp(32px,4.4vw,50px);line-height:1.05;text-wrap:balance}
 .testa .luogo{color:var(--soft);font-size:17px}
 .scheda{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 26px;margin:22px 0 0;font-size:15px}
-.scheda dt{color:var(--soft)}.scheda dd{margin:0}
+.scheda dt{color:var(--taupe)}.scheda dd{margin:0}
 .descr{font-size:17px;max-width:62ch;align-self:end}
 .descr p{margin:0 0 1em}
 .foto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);padding-bottom:clamp(40px,5vw,72px)}
@@ -82,8 +82,8 @@ main{flex:1}
 .studio h1{margin:0 0 22px;font-weight:300;font-size:clamp(32px,4.4vw,48px);line-height:1.05}
 .studio p{font-size:17px;max-width:60ch;margin:0 0 1em}
 .contatti dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 30px;font-size:17px;margin:0}
-.contatti dt{color:var(--soft)}.contatti dd{margin:0}
-.contatti a{border-bottom:1px solid var(--rule)}.contatti a:hover{border-color:var(--ink)}
+.contatti dt{color:var(--taupe)}.contatti dd{margin:0}
+.contatti a{border-bottom:1px solid var(--rule)}.contatti a:hover{border-color:var(--taupe)}
 
 footer.piede{border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}
 footer.piede .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-block:26px}
