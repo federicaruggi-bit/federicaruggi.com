@@ -84,7 +84,7 @@ const PROGETTI = [
     titolo: "Villa Gardini", luogo: "Desenzano del Garda", anno: "", superficie: "",
     prestazioni: "Interior architecture e direzione artistica · Progetto realizzato",
     descrizione: "Direzione artistica per gli spazi esterni di una villa: un moodboard dai toni tropicali, gradoni in pietra con luce LED lungo la piscina e una zona lounge tra le palme.",
-    foto: 4, larghe: [1, 2, 3, 4] },
+    foto: 5, larghe: [1, 4, 5] },
 ];
 
 const CATEGORIE = {
