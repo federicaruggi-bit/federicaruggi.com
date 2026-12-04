@@ -2,7 +2,7 @@
 VOICE: quiet, precise, residential luxury; the projects speak.
 IDEA: the studio's own portfolio PDF turned into pages: white sheet, charcoal spine on the left edge, gold tracked labels.
 PICTURE: project photographs and drawings at their own proportions, never cropped on the project page.
-COLOUR and TYPE: white, charcoal #3a3632, gold #a8875a, logo taupe #a39480; EB Garamond text and titles (italic accents), Montserrat tracked caps for menu/labels, Poppins logo.
+COLOUR and TYPE: white, charcoal #3a3632, gold #a8875a, logo taupe #a39480; Libre Caslon Display titles, Libre Caslon Text body, no coloured accent words, Montserrat tracked caps for menu/labels, Poppins logo.
 LAYOUT: logo left, sections right; 3-column grid, 2 under 900px, 1 under 600px.
 */
 :root{color-scheme:light dark;
@@ -10,7 +10,7 @@ LAYOUT: logo left, sections right; 3-column grid, 2 under 900px, 1 under 600px.
   --soft:light-dark(#7c766f,#a19c95);--rule:light-dark(#e6e3df,#2f2d2b);
   --tile:light-dark(#f3f2f0,#201f1e);--carbone:#3a3632;
   --oro:light-dark(#a8875a,#c2a273);--tortora:light-dark(#a39480,#b9aa95);
-  --serif:"EB Garamond",Garamond,"Times New Roman",serif;--sans:"Montserrat","Helvetica Neue",Arial,sans-serif}
+  --serif:"Libre Caslon Text",Georgia,serif;--display:"Libre Caslon Display","Libre Caslon Text",Georgia,serif;--sans:"Montserrat","Helvetica Neue",Arial,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
@@ -162,3 +162,16 @@ nav.menu{font-size:11.5px;font-weight:600}
 footer.piede{font-size:10.5px;font-weight:500}
 footer.piede em{font-style:normal;letter-spacing:.15em}
 .vuoto{font-style:italic}
+
+/* scelta C: Libre Caslon, apertura centrata, nessuna parola evidenziata */
+body{font-size:16.5px;line-height:1.75}
+h1,h2,.card h2,.altri a b,.pilastri b,.competenze b{font-family:var(--display);font-style:normal;letter-spacing:0}
+.hero{text-align:center}
+.hero h1{max-width:none;margin-inline:auto;font-size:clamp(34px,4.6vw,58px);line-height:1.1}
+.hero>p{margin-inline:auto;font-size:17.5px}
+.hero .pilastri{text-align:left}
+.descr,.intro p,.hero>p{font-size:17.5px}
+.pilastri li,.competenze li{font-size:15.5px}
+.studio p{font-size:17px}
+.contatti dd{font-size:17.5px}
+.citazione p{font-family:var(--display);font-style:normal}
